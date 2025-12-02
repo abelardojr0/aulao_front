@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Cadastrar Aluno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <h1>Cadastrar Aluno</h1>
+
+  <form id="cadastro-aluno-form">
+    <input id="nome" type="text" placeholder="Nome" required>
+    <input id="email" type="email" placeholder="Email" required>
+    <input id="turma" type="text" placeholder="Turma" required>
+    <input id="idade" type="number" placeholder="Idade" required>
+    <button type="submit">Salvar</button>
+  </form>
+
+  <a href="../pages/alunos.html">Voltar</a>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="../scripts/api.js" defer></script>
+  <script src="../scripts/cadastro_aluno.js" defer></script>
+</body>
+
+</html>

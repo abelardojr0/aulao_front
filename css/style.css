@@ -1,0 +1,190 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap");
+
+:root {
+  --bg-1: #f6f8fb;
+  --card: #ffffff;
+  --primary: #2563eb; /* modern blue */
+  --muted: #6b7280;
+  --accent: #10b981;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: linear-gradient(180deg, var(--bg-1), #ffffff);
+  color: #0f172a;
+  padding: 40px 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 18px;
+  font-weight: 600;
+  color: #0b1220;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  width: 100%;
+  background: var(--card);
+  padding: 26px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ee;
+  outline: none;
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+}
+
+button {
+  padding: 12px 14px;
+  background: linear-gradient(90deg, var(--primary), #1e40af);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+}
+
+a {
+  margin-top: 12px;
+  display: inline-block;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Lista de alunos */
+ul#lista-alunos {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 760px;
+}
+
+ul#lista-alunos li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  padding: 16px 18px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.04);
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.student-name {
+  font-weight: 700;
+  font-size: 16px;
+  color: #09102a;
+}
+.student-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+.student-right {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+.student-age {
+  font-weight: 700;
+  color: var(--primary);
+}
+.muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Keep single-column layout for students list to maintain vertical flow */
+ul#lista-alunos {
+  display: block;
+}
+ul#lista-alunos li {
+  width: 100%;
+}
+
+/* On wide screens, show students in a 3-column grid */
+@media (min-width: 1100px) {
+  ul#lista-alunos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  ul#lista-alunos li {
+    margin-bottom: 0;
+  }
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+  body {
+    padding: 24px 12px;
+  }
+  form {
+    padding: 18px;
+    border-radius: 10px;
+  }
+  input,
+  button {
+    padding: 10px 12px;
+  }
+}
+
+/* Utility: center main content when only an h1 + link present */
+body > h1,
+body > form,
+body > ul {
+  max-width: 760px;
+  width: 100%;
+}
